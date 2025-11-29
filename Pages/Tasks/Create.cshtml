@@ -1,0 +1,24 @@
+﻿@page
+@model BloomAgenda.Pages.Tasks.CreateModel
+
+<h2>Add Task</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Title</label>
+        <input asp-for="Task.Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea asp-for="Task.Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>Due Date</label>
+        <input asp-for="Task.DueDate" type="date" class="form-control" />
+    </div>
+
+    <button class="btn btn-success">Save</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>

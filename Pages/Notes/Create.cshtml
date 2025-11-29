@@ -1,0 +1,19 @@
+﻿@page
+@model BloomAgenda.Pages.Notes.CreateModel
+
+<h2>Create Note</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Title</label>
+        <input asp-for="Note.Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Content</label>
+        <textarea asp-for="Note.Content" class="form-control" rows="8"></textarea>
+    </div>
+
+    <button class="btn btn-success">Save</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,187 @@
+﻿@page
+@model BloomAgenda.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4">Welcome to BloomAgenda</h1>
+    <p>Your personal organizer.</p>
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="card">
+        <h3>📝 Today’s Tasks</h3>
+
+        @if (Model.TodayTasks.Count == 0)
+        {
+            <p class="empty">No tasks for today.</p>
+        }
+        else
+        {
+            <ul>
+                @foreach (var t in Model.TodayTasks)
+                {
+                    <li><strong>@t.Title</strong></li>
+                }
+            </ul>
+        }
+
+        <a asp-page="/Tasks/Index" class="view-btn">View Tasks →</a>
+    </div>
+
+    <div class="card">
+        <h3>📒 Recent Notes</h3>
+
+        @if (Model.RecentNotes.Count == 0)
+        {
+            <p class="empty">No notes yet.</p>
+        }
+        else
+        {
+            <ul>
+                @foreach (var n in Model.RecentNotes)
+                {
+                    <li>@n.Title</li>
+                }
+            </ul>
+        }
+
+        <a asp-page="/Notes/Index" class="view-btn">View Notes →</a>
+    </div>
+
+    <div class="card">
+        <h3>📅 Upcoming Events</h3>
+
+        @if (Model.UpcomingEvents.Count == 0)
+        {
+            <p class="empty">No upcoming events.</p>
+        }
+        else
+        {
+            <ul>
+                @foreach (var e in Model.UpcomingEvents)
+                {
+                    <li>
+                        <strong>@e.Title</strong>
+                        <span class="date">@e.Date.ToString("dd MMM")</span>
+                    </li>
+                }
+            </ul>
+        }
+
+        <a asp-page="/Calendar/Index" class="view-btn">Open Calendar →</a>
+    </div>
+
+</div>
+
+<style>
+    :root {
+        --pink-soft: #ffe1f2;
+        --pink-strong: #ff4fa3;
+        --pink-neon: #ff2390;
+        --pink-dark: #b51f67;
+        --white: #ffffff;
+        --text-dark: #4b0030;
+        --text-light: #a1548a;
+    }
+
+    body {
+        background: var(--bg-main) !important;
+    }
+
+    .title {
+        color: var(--pink-dark);
+        font-weight: 800;
+        font-size: 1.9rem;
+        margin-bottom: 25px;
+        text-shadow: 0 2px 8px rgba(255, 40, 130, 0.3);
+    }
+
+    /* GRID */
+    .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 22px;
+    }
+
+    /* CARD */
+    .card {
+        background: var(--white);
+        padding: 22px 24px;
+        border-radius: 20px;
+        box-shadow: 0 6px 16px rgba(255, 65, 140, 0.18);
+        transition: 0.22s ease;
+        border-left: 10px solid var(--pink-strong);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .card:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 10px 25px rgba(255, 35, 140, 0.32);
+        }
+
+        /* Neon glow decorativ */
+        .card::after {
+            content: "";
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 80px;
+            height: 80px;
+            background: var(--pink-neon);
+            border-radius: 50%;
+            opacity: 0.18;
+            filter: blur(20px);
+        }
+
+    h3 {
+        margin-bottom: 15px;
+        color: var(--pink-dark);
+        font-weight: 700;
+    }
+
+    ul {
+        padding-left: 20px;
+        margin-bottom: 15px;
+    }
+
+        ul li {
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+
+            ul li:hover {
+                color: var(--pink-neon);
+            }
+
+    .empty {
+        color: var(--text-light);
+        font-style: italic;
+    }
+
+    /* Button view */
+    .view-btn {
+        display: inline-block;
+        margin-top: 12px;
+        font-weight: 700;
+        color: var(--pink-strong);
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+        .view-btn:hover {
+            color: var(--pink-neon);
+            text-decoration: underline;
+        }
+
+    .date {
+        margin-left: 5px;
+        color: var(--pink-strong);
+        font-weight: 600;
+    }
+</style>

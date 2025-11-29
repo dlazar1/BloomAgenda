@@ -1,0 +1,70 @@
+﻿@page
+@model BloomAgenda.Pages.Calendar.DeleteModel
+
+@{
+    ViewData["Title"] = "Delete Event";
+}
+
+<h2 class="mb-3">Delete Event</h2>
+
+<div class="alert alert-danger shadow-sm mb-3" style="border-radius:12px;">
+    Are you sure you want to delete this event?
+</div>
+
+<div class="event-box">
+    <h4>@Model.Event.Title</h4>
+
+    @if (!string.IsNullOrEmpty(Model.Event.Description))
+    {
+        <p>@Model.Event.Description</p>
+    }
+
+    @if (Model.Event.StartTime != null)
+    {
+        <p>
+            <strong>Time:</strong>
+            @Model.Event.StartTime?.ToString(@"hh\:mm")
+            -
+            @Model.Event.EndTime?.ToString(@"hh\:mm")
+        </p>
+    }
+
+    <p><strong>Date:</strong> @Model.Event.Date.ToString("dd MMMM yyyy")</p>
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="Event.Id" />
+
+    <button class="btn btn-danger">Delete</button>
+    <a asp-page="View"
+       asp-route-date="@Model.Event.Date.ToString("yyyy-MM-dd")"
+       class="btn btn-secondary">
+        Cancel
+    </a>
+</form>
+
+<style>
+    h2 {
+        color: var(--text-dark);
+        font-weight: 600;
+    }
+
+    .event-box {
+        background: var(--white);
+        padding: 18px 20px;
+        border-radius: 14px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        border-left: 8px solid var(--blue-strong);
+        margin-bottom: 20px;
+    }
+
+    .btn-danger {
+        border-radius: 10px;
+        padding: 7px 15px;
+    }
+
+    .btn-secondary {
+        border-radius: 10px;
+        padding: 7px 15px;
+    }
+</style>

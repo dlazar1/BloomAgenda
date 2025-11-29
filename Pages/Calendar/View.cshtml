@@ -1,0 +1,100 @@
+﻿@page
+@model BloomAgenda.Pages.Calendar.ViewModel
+@{
+    ViewData["Title"] = "Events";
+}
+
+<h2 class="mb-3">Events on @Model.Date.ToString("dd MMMM yyyy")</h2>
+
+<a class="btn btn-primary mb-3"
+   asp-page="Create"
+   asp-route-date="@Model.Date.ToString("yyyy-MM-dd")">
+    + Add Event
+</a>
+
+@if (Model.Events.Count == 0)
+{
+    <p class="text-muted">No events for this day.</p>
+}
+else
+{
+    <div class="event-list">
+        @foreach (var ev in Model.Events)
+        {
+            <div class="event-card">
+                <h4>@ev.Title</h4>
+
+                @if (ev.StartTime != null)
+                {
+                    <p class="time">
+                        @ev.StartTime?.ToString(@"hh\:mm")
+                        -
+                        @ev.EndTime?.ToString(@"hh\:mm")
+                    </p>
+                }
+
+                @if (!string.IsNullOrEmpty(ev.Description))
+                {
+                    <p class="desc">@ev.Description</p>
+                }
+
+                <div class="actions">
+                    <a asp-page="Edit" asp-route-id="@ev.Id">Edit</a>
+                    <a asp-page="Delete" asp-route-id="@ev.Id" class="text-danger">Delete</a>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<style>
+    .event-list {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .event-card {
+        background: var(--white);
+        padding: 18px 20px;
+        border-radius: 14px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        border-left: 8px solid var(--blue-strong);
+        transition: 0.2s ease;
+    }
+
+        .event-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 16px rgba(0,0,0,0.12);
+        }
+
+        .event-card h4 {
+            margin: 0;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+    .time {
+        margin: 6px 0;
+        font-size: 0.9rem;
+        color: var(--blue-hover);
+        font-weight: 600;
+    }
+
+    .desc {
+        color: var(--text-light);
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+    }
+
+    .actions a {
+        font-size: 0.85rem;
+        margin-right: 10px;
+        color: var(--blue-strong);
+        font-weight: 600;
+    }
+
+    .actions .text-danger {
+        color: #d96a7c !important;
+    }
+</style>

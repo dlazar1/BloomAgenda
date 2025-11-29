@@ -1,0 +1,270 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BloomAgenda</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BloomAgenda.styles.css" asp-append-version="true" />
+    <style>
+        /* LIGHT (default) */
+        :root {
+            --bg-main: #ffffff;
+            --bg-card: #ffffff;
+            --text-main: #222222;
+            --text-muted: #666666;
+            --accent: #ff4fa3; /* roz turbat */
+            --nav-bg: #ff4fa3;
+            --nav-text: #ffffff;
+        }
+
+            /* DARK MODE */
+            :root.dark {
+                --bg-main: #121212;
+                --bg-card: #1e1e1e;
+                --text-main: #e8e8e8;
+                --text-muted: #b5b5b5;
+                --accent: #9dc8ff; /* accent albastru pastel pentru dark */
+                --nav-bg: #1b1b1b;
+                --nav-text: #ffffff;
+            }
+
+        /* APPLY GLOBAL THEME */
+        body {
+            background: var(--bg-main) !important;
+            color: var(--text-main) !important;
+        }
+
+        .bloom-navbar {
+            background: var(--nav-bg) !important;
+            color: var(--nav-text) !important;
+        }
+
+            .bloom-navbar .nav-link,
+            .bloom-navbar .navbar-brand,
+            .bloom-navbar .navbar-text {
+                color: var(--nav-text) !important;
+            }
+
+        /* UNIVERSAL CARD STYLE */
+        .card,
+        .note-card,
+        .task-card,
+        .archive-card,
+        .calendar-card {
+            background: var(--bg-card) !important;
+            color: var(--text-main) !important;
+            border-color: var(--accent) !important;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--text-main) !important;
+        }
+    </style>
+
+
+
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm bloom-navbar mb-3">
+
+            <div class="container">
+                <a class="navbar-brand" asp-area="" asp-page="/Index">BloomAgenda</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-page="/Tasks/Index">Tasks</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-page="/Notes/Index">Notes</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-page="/Calendar/Index">Calendar</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-page="/Archive/Index">Archive</a>
+                        </li>
+
+                        <li class="nav-item theme-toggle">
+                            <span id="theme-toggle" class="theme-btn">☀️</span>
+                        </li>
+
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
+                        </li>
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+        <style>
+            /* Common theme vars */
+            :root {
+                --bg: #ffffff;
+                --text: #333;
+                --card-bg: #ffffff;
+                --accent: #ff4fa3;
+            }
+
+                /* DARK THEME */
+                :root.dark {
+                    --bg: #1e1e1e;
+                    --text: #ededed;
+                    --card-bg: #292929;
+                    --accent: #9dc8ff;
+                }
+
+            body {
+                background: var(--bg) !important;
+                color: var(--text);
+            }
+
+            .card, .archive-card, .note-card {
+                background: var(--card-bg) !important;
+                color: var(--text);
+            }
+
+            .theme-btn {
+                cursor: pointer;
+                font-size: 1.5rem;
+                margin-left: 12px;
+                transition: 0.2s;
+                user-select: none;
+            }
+
+                .theme-btn:hover {
+                    transform: scale(1.2);
+                }
+        </style>
+
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2025 - BloomAgenda - <a asp-area="" asp-page="/Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+    <style>
+        :root {
+            --pink-soft: #ffe1f2;
+            --pink-strong: #ff4fa3;
+            --pink-neon: #ff2390;
+            --pink-darker: #b81c63;
+            --white: #ffffff;
+        }
+
+        /* NAVBAR */
+        .bloom-navbar {
+            background: linear-gradient(90deg, #ff4fa3, #ff2390, #ff4fa3);
+            padding: 10px 20px;
+            border-radius: 0 0 18px 18px;
+            box-shadow: 0 4px 14px rgba(255, 35, 140, 0.35);
+        }
+
+            /* Brand logo (BloomAgenda text) */
+            .bloom-navbar .navbar-brand {
+                color: var(--white) !important;
+                font-weight: 800;
+                font-size: 1.45rem;
+                text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            }
+
+            /* Nav links */
+            .bloom-navbar .nav-link {
+                color: var(--white) !important;
+                font-weight: 600;
+                margin-right: 14px;
+                padding: 6px 12px !important;
+                border-radius: 10px;
+                transition: 0.25s ease;
+            }
+
+                /* Hover pe link */
+                .bloom-navbar .nav-link:hover {
+                    background: rgba(255, 255, 255, 0.22);
+                    color: #ffffff !important;
+                    box-shadow: 0 3px 10px rgba(255, 35, 140, 0.25);
+                    transform: translateY(-2px);
+                }
+
+                /* Active link */
+                .bloom-navbar .nav-link.active {
+                    background: rgba(255, 255, 255, 0.3);
+                    font-weight: 700;
+                    border-radius: 12px;
+                    box-shadow: 0 4px 16px rgba(255, 35, 140, 0.3);
+                }
+
+            /* Right side (Hello user / logout) ☀️*/
+            .bloom-navbar .navbar-text,
+            .bloom-navbar .login-partial a {
+                color: var(--white) !important;
+                font-weight: 600;
+            }
+
+            /* Dropdown */
+            .bloom-navbar .dropdown-menu {
+                border-radius: 12px;
+                border: none;
+                box-shadow: 0 4px 14px rgba(255, 35, 140, 0.25);
+            }
+
+            .bloom-navbar .dropdown-item:hover {
+                background: var(--pink-soft);
+                color: var(--pink-neon);
+            }
+    </style>
+    <script>
+        const root = document.documentElement;
+        const btn = document.getElementById("theme-toggle");
+
+        const savedTheme = localStorage.getItem("theme");
+
+        if (savedTheme === "dark") {
+            root.classList.add("dark");
+            btn.textContent = "🌙";
+        } else {
+            btn.textContent = "☀️";  
+        }
+
+        btn.addEventListener("click", () => {
+            if (root.classList.contains("dark")) {
+                root.classList.remove("dark");
+                btn.textContent = "☀️";
+                localStorage.setItem("theme", "light");
+            } else {
+                root.classList.add("dark");
+                btn.textContent = "🌙";
+                localStorage.setItem("theme", "dark");
+            }
+        });
+    </script>
+
+
+</body>
+</html>

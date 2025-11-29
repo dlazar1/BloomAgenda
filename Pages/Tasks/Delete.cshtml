@@ -1,0 +1,19 @@
+﻿@page
+@model BloomAgenda.Pages.Tasks.DeleteModel
+
+<h2>Delete Task</h2>
+
+<div class="alert alert-warning">
+    Are you sure you want to delete this task?
+</div>
+
+<div class="mb-3">
+    <strong>@Model.Task.Title</strong><br />
+    @Model.Task.Description
+</div>
+
+<form method="post">
+    <input type="hidden" asp-for="Task.Id" />
+    <button class="btn btn-danger">Delete</button>
+    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+</form>

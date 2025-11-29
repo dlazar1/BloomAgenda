@@ -1,0 +1,136 @@
+﻿@page
+@model BloomAgenda.Pages.Archive.IndexModel
+@{
+    ViewData["Title"] = "Archive";
+}
+
+<h2 class="mb-4">📦 Archive — Past Events</h2>
+
+@if (!Model.PastEvents.Any())
+{
+    <p class="empty">Nothing in archive yet.</p>
+}
+else
+{
+    <div class="archive-list">
+        @foreach (var ev in Model.PastEvents)
+        {
+            <div class="archive-card">
+                <h4>@ev.Title</h4>
+                <p class="date">@ev.Date.ToString("dd MMM yyyy")</p>
+
+                <div class="actions">
+                    <a asp-page="/Calendar/Edit"
+                       asp-route-id="@ev.Id"
+                       class="edit-link">
+                        Edit
+                    </a>
+
+                    <a asp-page="/Calendar/Delete"
+                       asp-route-id="@ev.Id"
+                       class="delete-btn">
+                        Delete permanently
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+<style>
+    :root {
+        --cream-bg: #fff9e8;
+        --cream-card: #fffdf5;
+        --yellow-pastel: #ffe9a8;
+        --yellow-accent: #f4c842;
+        --yellow-dark: #d4a81f;
+        --text-dark: #5a4b2a;
+        --text-muted: #8b7b52;
+        --shadow: rgba(212, 168, 31, 0.15);
+    }
+
+    body {
+        background: var(--bg-main) !important;
+    }
+
+    h2 {
+        color: var(--yellow-dark);
+        font-weight: 700;
+        margin-bottom: 20px;
+        text-shadow: 0 2px 6px rgba(244,200,66,0.25);
+    }
+
+    .empty {
+        color: var(--text-muted);
+        font-style: italic;
+    }
+
+    .archive-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .archive-card {
+        background: var(--cream-card);
+        padding: 18px 20px;
+        border-radius: 14px;
+        border-left: 10px solid var(--yellow-accent);
+        box-shadow: 0 6px 16px var(--shadow);
+        transition: 0.2s ease;
+    }
+
+        .archive-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(244, 200, 66, 0.3);
+        }
+
+        .archive-card h4 {
+            margin-bottom: 5px;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+    .date {
+        color: var(--yellow-dark);
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 8px;
+    }
+
+    .edit-link {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-decoration: none;
+    }
+
+        .edit-link:hover {
+            color: var(--yellow-dark);
+            text-decoration: underline;
+        }
+
+    .delete-btn {
+        font-size: 0.85rem;
+        color: #fff;
+        background: var(--yellow-dark);
+        border: none;
+        padding: 6px 14px;
+        border-radius: 8px;
+        transition: 0.2s ease;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+        .delete-btn:hover {
+            background: var(--yellow-accent);
+            transform: scale(1.05);
+        }
+</style>

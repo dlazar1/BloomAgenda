@@ -1,0 +1,124 @@
+﻿@page
+@model BloomAgenda.Pages.Tasks.IndexModel
+@{
+    ViewData["Title"] = "Tasks";
+}
+
+<h2 class="mb-3">Tasks</h2>
+
+<a class="btn btn-primary mb-3" asp-page="Create">+ Add Task</a>
+
+<div class="task-list">
+    @foreach (var task in Model.Tasks)
+    {
+        <div class="task-card">
+            <form method="post" asp-page-handler="Toggle" class="m-0 p-0">
+                <input type="hidden" name="id" value="@task.Id" />
+                <input type="checkbox"
+                       onchange="this.form.submit()"
+                       @(task.IsDone ? "checked" : "") />
+            </form>
+
+            <div class="task-info @(task.IsDone ? "done" : "")">
+                <strong>@task.Title</strong>
+
+                @if (task.DueDate != null)
+                {
+                    <span class="due-date">@task.DueDate?.ToString("dd MMM")</span>
+                }
+
+                @if (!string.IsNullOrEmpty(task.Description))
+                {
+                    <div class="desc">@task.Description</div>
+                }
+            </div>
+
+            <div class="task-actions">
+                <a asp-page="Edit" asp-route-id="@task.Id" class="me-2">Edit</a>
+                <a asp-page="Delete" asp-route-id="@task.Id" class="text-danger">Delete</a>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    :root {
+        --lavender: #e6dcff;
+        --lavender-strong: #c8b4ff;
+        --lavender-hover: #b59cff;
+        --pink-soft: #ffe6f3;
+        --white: #ffffff;
+        --text-dark: #3a3550;
+        --text-light: #7a7391;
+    }
+
+    body {
+        background: var(--bg-main) !important;
+    }
+
+    /* header */
+    h2 {
+        color: var(--text-dark);
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+
+    /* buton Add Task */
+    .btn-primary {
+        background: var(--lavender-strong) !important;
+        border-color: var(--lavender-strong) !important;
+        color: #fff !important;
+        font-weight: 600;
+        border-radius: 10px;
+        padding: 8px 15px;
+        transition: 0.2s ease;
+    }
+
+        .btn-primary:hover {
+            background: var(--lavender-hover) !important;
+            border-color: var(--lavender-hover) !important;
+        }
+
+    /* card task */
+    .task-card {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: var(--white);
+        padding: 15px 18px;
+        border-radius: 16px;
+        margin-bottom: 12px;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+        transition: 0.20s ease;
+        border-left: 8px solid var(--lavender);
+        position: relative;
+    }
+
+        .task-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+        }
+
+    /* checkbox */
+    input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        cursor: pointer;
+        accent-color: var(--lavender-strong);
+    }
+
+    .task-info.done strong {
+        text-decoration: line-through;
+        color: #a69bc5; /* lavandă gri delicată */
+        opacity: 0.8;
+    }
+
+    .task-info.done .desc {
+        opacity: 0.6;
+    }
+
+    .task-card.done {
+        border-left-color: var(--lavender-hover) !important;
+        background: #f5f0ff; /* un ton pastel mai soft */
+    }
+
