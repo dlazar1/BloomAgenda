@@ -3,9 +3,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using BloomAgenda.Data;
 using BloomAgenda.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace BloomAgenda.Pages.Tasks
 {
+    [Authorize]
     public class CreateModel : PageModel
     {
         private readonly ApplicationDbContext _context;
