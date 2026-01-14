@@ -1,0 +1,184 @@
+﻿@page
+@model BloomAgenda.Pages.HelpModel
+@{
+    ViewData["Title"] = "Help";
+}
+<div class="help-wrapper">
+
+    <h1 class="help-title">Help</h1>
+    <p class="help-subtitle">How to use BloomAgenda</p>
+
+    <div class="help-card">
+        <h3>Getting started</h3>
+        <p>BloomAgenda is a personal organizer designed for authenticated users.</p>
+    </div>
+
+</div>
+
+<div class="container mt-4">
+    <h1 class="mb-3">Help – BloomAgenda</h1>
+
+    <p class="text-muted">
+        Această pagină oferă un ghid de utilizare pentru aplicația BloomAgenda și este destinată
+        utilizatorilor fără experiență tehnică.
+    </p>
+
+    <hr />
+
+    <section class="mb-4">
+        <h4>Acces și utilizare</h4>
+        <p>
+            Pentru a utiliza aplicația este necesară autentificarea. După autentificare, utilizatorul
+            are acces exclusiv la propriile date și funcționalități.
+        </p>
+    </section>
+
+    <section class="mb-4">
+        <h4>Funcționalități principale</h4>
+        <ul>
+            <li>organizarea activităților zilnice (Tasks)</li>
+            <li>gestionarea notițelor personale (Notes)</li>
+            <li>planificarea evenimentelor în calendar (Calendar)</li>
+            <li>vizualizarea evenimentelor trecute în arhivă (Archive)</li>
+        </ul>
+    </section>
+
+    <section class="mb-4">
+        <h4>Scenarii uzuale de utilizare</h4>
+        <ul>
+            <li>crearea și finalizarea activităților zilnice</li>
+            <li>salvarea informațiilor importante sub formă de notițe</li>
+            <li>planificarea evenimentelor viitoare</li>
+            <li>consultarea evenimentelor trecute în arhivă</li>
+        </ul>
+    </section>
+
+    <section class="mb-4">
+        <h4>Arhivare și ștergere</h4>
+        <p>
+            Evenimentele cu dată anterioară zilei curente sunt gestionate automat în secțiunea
+            <strong>Archive</strong>. Ștergerea elementelor este definitivă și nu permite restaurarea acestora.
+        </p>
+    </section>
+
+    <section class="mb-4">
+        <h4>Personalizarea interfeței</h4>
+        <p>
+            Aplicația oferă două teme vizuale: <strong>Light</strong> și <strong>Dark</strong>.
+            Tema selectată este aplicată global și este salvată automat pentru sesiunile viitoare.
+        </p>
+    </section>
+
+    <section class="mb-4">
+        <h4>Confidențialitatea datelor</h4>
+        <p>
+            Datele fiecărui utilizator sunt private și izolate. Aplicația nu permite accesarea
+            sau modificarea datelor altor utilizatori.
+        </p>
+    </section>
+
+    <hr />
+
+    <p class="text-muted small">
+        BloomAgenda – aplicație web de tip agenda personală.
+    </p>
+</div>
+
+<style>
+    /* ===== PAGE WRAPPER ===== */
+    .help-wrapper {
+        max-width: 950px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    /* ===== TITLES ===== */
+    .help-title {
+        text-align: center;
+        font-size: 3rem;
+        font-weight: 900;
+        color: #ff4fa3;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+    }
+
+    .help-subtitle {
+        text-align: center;
+        font-size: 1.05rem;
+        color: #888;
+        margin-bottom: 40px;
+    }
+
+    /* ===== HELP CARD ===== */
+    .help-card {
+        background: linear-gradient(145deg, #ffffff, #fff6fb);
+        border-radius: 22px;
+        padding: 28px 32px;
+        margin-bottom: 28px;
+        border-left: 8px solid #ff4fa3;
+        box-shadow: 0 10px 28px rgba(255, 79, 163, 0.18), inset 0 0 0 1px rgba(255, 79, 163, 0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .help-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 36px rgba(255, 79, 163, 0.28), inset 0 0 0 1px rgba(255, 79, 163, 0.12);
+        }
+
+        /* ===== HEADINGS ===== */
+        .help-card h3 {
+            color: #b81c63;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        /* ===== TEXT ===== */
+        .help-card p {
+            margin: 6px 0;
+            color: #555;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+
+        /* ===== LISTS ===== */
+        .help-card ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+
+            .help-card ul li {
+                padding: 6px 0;
+                font-weight: 500;
+                color: #444;
+            }
+
+    /* ===== HIGHLIGHT BOX ===== */
+    .help-tip {
+        margin-top: 14px;
+        padding: 12px 16px;
+        background: #fff0f7;
+        border-radius: 14px;
+        color: #b81c63;
+        font-weight: 600;
+        font-size: 0.95rem;
+    }
+
+    /* ===== DIVIDER ===== */
+    .help-divider {
+        height: 1px;
+        background: linear-gradient(to right, transparent, #ffd1e8, transparent);
+        margin: 35px 0;
+    }
+
+    
+
+    {
+        font-size: 2.3rem;
+    }
+
+    .help-card {
+        padding: 22px 20px;
+    }
+
+    }
+</style>

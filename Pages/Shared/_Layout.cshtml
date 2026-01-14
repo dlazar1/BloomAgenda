@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -70,47 +70,74 @@
 <body>
     <header>
         <nav class="navbar navbar-expand-sm bloom-navbar mb-3">
-
             <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">BloomAgenda</a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
-                        aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+
+                <!-- BRAND -->
+                <a class="navbar-brand" asp-page="/Index">
+                    BloomAgenda
+                </a>
+
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
+
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Index">Home</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-page="/Tasks/Index">Tasks</a>
+                            <a class="nav-link"
+                               asp-page="/Index"
+                               data-i18n="nav_home">Home</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-page="/Notes/Index">Notes</a>
+                            <a class="nav-link"
+                               asp-page="/Tasks/Index"
+                               data-i18n="nav_tasks">Tasks</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-page="/Calendar/Index">Calendar</a>
+                            <a class="nav-link"
+                               asp-page="/Notes/Index"
+                               data-i18n="nav_notes">Notes</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-page="/Archive/Index">Archive</a>
+                            <a class="nav-link"
+                               asp-page="/Calendar/Index"
+                               data-i18n="nav_calendar">Calendar</a>
                         </li>
 
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-page="/Archive/Index"
+                               data-i18n="nav_archive">Archive</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-page="/Contact">Contact</a>
+                               </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-page="/Help">Help</a>
+                        </li>
+
+
+                        <!-- THEME TOGGLE -->
                         <li class="nav-item theme-toggle">
                             <span id="theme-toggle" class="theme-btn">☀️</span>
                         </li>
-
-
-                        <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-page="/Privacy">Privacy</a>
+                        <!-- LANGUAGE SWITCHER -->
+                        <li class="nav-item d-flex align-items-center ms-2">
+                            <span id="lang-ro" class="lang-btn">RO</span>
+                            <span class="mx-1">|</span>
+                            <span id="lang-en" class="lang-btn">EN</span>
                         </li>
+
                     </ul>
+
                     <partial name="_LoginPartial" />
                 </div>
             </div>
         </nav>
+  
+
         <style>
             /* Common theme vars */
             :root {
@@ -160,13 +187,18 @@
 
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2025 - BloomAgenda - <a asp-area="" asp-page="/Privacy">Privacy</a>
+            &copy; 2025 - BloomAgenda -
+            <a asp-page="/Privacy" data-i18n="nav_privacy"></a>
         </div>
     </footer>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+
+
+    <!-- localization-->
+    <script src="~/js/i18n.js" defer></script>
 
     @await RenderSectionAsync("Scripts", required: false)
     <style>
@@ -215,10 +247,16 @@
                 /* Active link */
                 .bloom-navbar .nav-link.active {
                     background: rgba(255, 255, 255, 0.3);
+                    color: #ffffff !important;
                     font-weight: 700;
+                    padding: 6px 12px !important;
                     border-radius: 12px;
                     box-shadow: 0 4px 16px rgba(255, 35, 140, 0.3);
                 }
+
+            .bloom-navbar .nav-item.active .nav-link {
+                color: #ffffff !important;
+            }
 
             /* Right side (Hello user / logout) ☀️*/
             .bloom-navbar .navbar-text,
@@ -238,6 +276,25 @@
                 background: var(--pink-soft);
                 color: var(--pink-neon);
             }
+
+        .lang-btn {
+            cursor: pointer;
+            font-weight: 700;
+            color: white;
+            opacity: 0.8;
+            transition: 0.2s;
+        }
+
+            .lang-btn:hover {
+                opacity: 1;
+                text-decoration: underline;
+            }
+
+            .lang-btn.active {
+                opacity: 1;
+                text-decoration: underline;
+            }
+
     </style>
     <script>
         const root = document.documentElement;
@@ -264,7 +321,6 @@
             }
         });
     </script>
-
 
 </body>
 </html>

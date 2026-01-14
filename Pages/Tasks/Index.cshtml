@@ -4,9 +4,13 @@
     ViewData["Title"] = "Tasks";
 }
 
-<h2 class="mb-3">Tasks</h2>
+<h2 class="mb-3">
+    <h2 class="mb-3" data-i18n="tasks_title">Tasks</h2>
+</h2>
 
-<a class="btn btn-primary mb-3" asp-page="Create">+ Add Task</a>
+<a class="btn btn-primary mb-3" asp-page="Create" data-i18n="tasks_add">
+    + Add Task
+</a>
 
 <div class="task-list">
     @foreach (var task in Model.Tasks)
@@ -34,8 +38,13 @@
             </div>
 
             <div class="task-actions">
-                <a asp-page="Edit" asp-route-id="@task.Id" class="me-2">Edit</a>
-                <a asp-page="Delete" asp-route-id="@task.Id" class="text-danger">Delete</a>
+                <a asp-page="Edit" asp-route-id="@task.Id" data-i18n="edit">
+                    Edit
+                </a>
+                <a asp-page="Delete" asp-route-id="@task.Id" data-i18n="delete">
+                    Delete
+                </a>
+
             </div>
         </div>
     }

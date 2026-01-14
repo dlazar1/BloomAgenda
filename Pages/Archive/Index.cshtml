@@ -4,11 +4,11 @@
     ViewData["Title"] = "Archive";
 }
 
-<h2 class="mb-4">📦 Archive — Past Events</h2>
+<h2 class="mb-3" data-i18n="archive_title">📦 Archive — Past Events</h2>
 
 @if (!Model.PastEvents.Any())
 {
-    <p class="empty">Nothing in archive yet.</p>
+    <p data-i18n="archive_empty">Nothing in archive yet.</p>
 }
 else
 {
@@ -19,20 +19,17 @@ else
                 <h4>@ev.Title</h4>
                 <p class="date">@ev.Date.ToString("dd MMM yyyy")</p>
 
-                <div class="actions">
-                    <a asp-page="/Calendar/Edit"
-                       asp-route-id="@ev.Id"
-                       class="edit-link">
-                        Edit
-                    </a>
 
-                    <a asp-page="/Calendar/Delete"
-                       asp-route-id="@ev.Id"
-                       class="delete-btn">
-                        Delete permanently
-                    </a>
+                <a asp-page="/Calendar/Delete"
+                   asp-route-id="@ev.Id"
+                   class="delete-btn"
+                   data-i18n="delete_permanent">
+                    Delete permanently
+                </a>
+
+
                 </div>
-            </div>
+            
         }
     </div>
 }

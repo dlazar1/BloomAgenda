@@ -1,0 +1,277 @@
+﻿@page
+@model BloomAgenda.Pages.ContactModel
+@{
+    ViewData["Title"] = "Contact";
+}
+
+<h2 class="mb-3" data-i18n="contact_title">Contact</h2>
+
+
+<div class="presentation">
+
+    <h1 class="title">BloomAgenda</h1>
+    <p class="subtitle">
+        Aplicatie web pentru organizarea activitatilor, notitelor si evenimentelor
+    </p>
+
+    <!-- CARD: DESCRIERE -->
+    <div class="card">
+        <h3>Descriere proiect</h3>
+        <p>
+            BloomAgenda este o aplicatie web dezvoltata pentru gestionarea eficienta
+            a activitatilor zilnice, notitelor si evenimentelor din calendar.
+            Aplicatia suporta autentificare, organizare si localizare RO/EN.
+        </p>
+    </div>
+
+    <!-- CARD: MEMBRI -->
+    <div class="card">
+        <h3>Echipa</h3>
+        <ul>
+            <li>Lung Antonia</li>
+            <li>Lehoczki Andreea</li>
+            <li>Daria Lazar</li>
+            <li>Magurean Patricia</li>
+            <li>Malina Lates</li>
+        </ul>
+    </div>
+
+    <!-- CARD: SARCINI -->
+    <div class="card">
+        <h3>Repartizarea sarcinilor</h3>
+
+        <table class="task-table">
+            <tr>
+                <th>Membru</th>
+                <th>Responsabilitati</th>
+            </tr>
+            <tr>
+                <td>Lung Antonia</td>
+                <td>Front-end, design UI</td>
+            </tr>
+            <tr>
+                <td>Lehoczki Andreea</td>
+                <td>Back-end, baza de date</td>
+            </tr>
+            <tr>
+                <td>Lazar Daria</td>
+                <td>Integrare functionalitati</td>
+            </tr>
+            <tr>
+                <td>Magurean Patricia</td>
+                <td>Documentatie, prezentare</td>
+            </tr>
+            <tr>
+                <td>Malina Lates</td>
+                <td>Testare</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- CARD: GANTT -->
+    <div class="card">
+        <h3>Planificare proiect (Gantt)</h3>
+
+        <div class="gantt">
+
+            <div class="gantt-row">
+                <span>Planificare</span>
+                <div class="bar bar-1"></div>
+            </div>
+
+            <div class="gantt-row">
+                <span>Design interfata</span>
+                <div class="bar bar-2"></div>
+            </div>
+
+            <div class="gantt-row">
+                <span>C#</span>
+                <div class="bar bar-3"></div>
+            </div>
+
+            <div class="gantt-row">
+                <span>JavaScript</span>
+                <div class="bar bar-4"></div>
+            </div>
+
+            <div class="gantt-row">
+                <span>Testare</span>
+                <div class="bar bar-5"></div>
+            </div>
+
+            <div class="gantt-row">
+                <span>Prezentare finala</span>
+                <div class="bar bar-6"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CARD: CONTACT -->
+    <div class="card">
+        <h3>Contact</h3>
+        <p>Email: <b>bloomagenda.project@gmail.com</b></p>
+        <p>Facultatea de Stiinte Economice</p>
+        <p>An universitar 2025–2026</p>
+    </div>
+
+</div>
+
+<style>
+    /* ===== PAGE WRAPPER ===== */
+    .presentation {
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    /* ===== TITLES ===== */
+    .title {
+        text-align: center;
+        font-size: 3rem;
+        font-weight: 900;
+        color: #ff4fa3;
+        margin-bottom: 5px;
+        letter-spacing: 1px;
+    }
+
+    .subtitle {
+        text-align: center;
+        font-size: 1.1rem;
+        color: #888;
+        margin-bottom: 40px;
+    }
+
+    /* ===== CARD CONTAINER ===== */
+    .card {
+        background: linear-gradient(145deg, #ffffff, #fff6fb);
+        border-radius: 20px;
+        padding: 26px 30px;
+        margin-bottom: 30px;
+        border-left: 10px solid #ff4fa3;
+        box-shadow: 0 10px 30px rgba(255, 79, 163, 0.18), inset 0 0 0 1px rgba(255, 79, 163, 0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 36px rgba(255, 79, 163, 0.28), inset 0 0 0 1px rgba(255, 79, 163, 0.12);
+        }
+
+        .card h3 {
+            color: #b81c63;
+            font-weight: 800;
+            margin-bottom: 14px;
+        }
+
+        /* ===== LISTS ===== */
+        .card ul {
+            padding-left: 20px;
+        }
+
+            .card ul li {
+                padding: 6px 0;
+                font-weight: 500;
+                color: #444;
+            }
+
+    /* ===== TABLE ===== */
+    .task-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+        .task-table th {
+            text-align: left;
+            font-weight: 700;
+            color: #b81c63;
+            padding-bottom: 10px;
+        }
+
+        .task-table td {
+            padding: 8px 0;
+            color: #444;
+            border-bottom: 1px dashed #ffd1e8;
+        }
+
+    /* ===== GANTT ===== */
+    .gantt {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 10px;
+    }
+
+    .gantt-row {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        align-items: center;
+        gap: 15px;
+    }
+
+        .gantt-row span {
+            font-weight: 600;
+            color: #555;
+        }
+
+    /* ===== BARS ===== */
+    .bar {
+        height: 20px;
+        border-radius: 12px;
+        background: linear-gradient( 90deg, #ff4fa3, #ff7fc0, #ffc1de );
+        position: relative;
+        overflow: hidden;
+    }
+
+        .bar::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient( 120deg, rgba(255,255,255,0.15), rgba(255,255,255,0.35), rgba(255,255,255,0.15) );
+        }
+
+    /* ===== BAR WIDTHS ===== */
+    .bar-1 {
+        width: 30%;
+    }
+
+    .bar-2 {
+        width: 45%;
+    }
+
+    .bar-3 {
+        width: 65%;
+    }
+
+    .bar-4 {
+        width: 55%;
+    }
+
+    .bar-5 {
+        width: 75%;
+    }
+
+    .bar-6 {
+        width: 20%;
+    }
+
+    /* ===== CONTACT ===== */
+    .card p {
+        margin: 6px 0;
+        color: #555;
+        font-weight: 500;
+    }
+
+    /* ===== RESPONSIVE ===== */
+
+    {
+        grid-template-columns: 1fr;
+    }
+
+    .title {
+        font-size: 2.4rem;
+    }
+
+    }
+</style>

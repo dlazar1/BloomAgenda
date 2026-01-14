@@ -6,26 +6,28 @@
 
 <h2 class="mb-3">Notes</h2>
 
-<a class="btn btn-primary mb-3" asp-page="Create">+ Add Note</a>
+<a class="btn btn-primary mb-3"
+   asp-page="Create"
+   data-i18n="notes_add">
+    + Add Note
+</a>
 
 <div class="notes-grid">
-    @foreach (var n in Model.Notes)
+    @foreach (var note in Model.Notes)
     {
         <div class="note-card">
-            <h4>@n.Title</h4>
-            <p>@n.Content.Substring(0, Math.Min(80, n.Content.Length))...</p>
+            <h5>@note.Title</h5>
+            <p>@note.Content</p>
 
-            <div class="note-footer">
-                <span>@n.CreatedAt.ToString("dd MMM yyyy")</span>
-
-                <div>
-                    <a asp-page="Edit" asp-route-id="@n.Id">Edit</a> |
-                    <a asp-page="Delete" asp-route-id="@n.Id" class="text-danger">Delete</a>
-                </div>
+            <div class="note-actions">
+                <a asp-page="Edit" asp-route-id="@note.Id">Edit</a>
+                <a asp-page="Delete" asp-route-id="@note.Id" class="text-danger">Delete</a>
             </div>
         </div>
     }
 </div>
+
+
 
 <style>
     :root {

@@ -1,7 +1,7 @@
 ﻿@page
 @model BloomAgenda.Pages.Notes.EditModel
 
-<h2>Edit Note</h2>
+<h2 data-i18n="notes_edit_title">Edit Note</h2>
 
 <form method="post">
     <input type="hidden" asp-for="Note.Id" />
@@ -16,6 +16,6 @@
         <textarea asp-for="Note.Content" class="form-control" rows="8"></textarea>
     </div>
 
-    <button class="btn btn-primary">Save changes</button>
-    <a asp-page="Index" class="btn btn-secondary">Cancel</a>
+    <button type="submit" data-i18n="save">Save</button>
+    <a asp-page="Index" data-i18n="cancel">Cancel</a>
 </form>
